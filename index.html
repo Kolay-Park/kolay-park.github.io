@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kolay Park</title>
+<meta name="description" content="Acemi sürücüler için animasyonlu, adım adım park etme rehberi: paralel, geri geri dik, ileri dik ve açılı park.">
+<meta name="theme-color" content="#1d63c9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1720" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kolay Park">
+<meta property="og:title" content="Kolay Park">
+<meta property="og:description" content="Park etmeyi adım adım, animasyonla öğren: paralel, geri geri, ileri ve açılı park.">
+<meta property="og:image" content="https://kolay-park.github.io/og.png">
+<meta property="og:url" content="https://kolay-park.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --bg:#eef2f6;--card:#ffffff;--ink:#17212b;--sub:#5b6773;--line:#dbe2ea;
+  --brand:#1d63c9;--brand-ink:#fff;--ok:#1f9d55;--warn:#d9822b;--warn-bg:#fff4e6;--tip-bg:#e9f2ff;
+  --asph:#5d6570;--asph2:#535a64;--paint:#f4f4ef;--walk:#c9c2b6;--walk2:#bcb4a7;--wall:#8b929b;
+  --car:#ff7a1a;--car-dk:#c2560a;--glass:#24323f;--roof:#ff9445;
+  --pc1:#7f9bb8;--pc2:#a3a7ad;--pc3:#6aa59a;--pcglass:#2d3a46;
+  --zone:rgba(46,204,113,.20);--zone-line:#2ecc71;--mark:#ffb020;--trail:#ffd166;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1720;--card:#17222e;--ink:#e8eef4;--sub:#9fb0c0;--line:#263443;
+  --brand:#4b8df0;--brand-ink:#fff;--ok:#3ecf7a;--warn:#f0a050;--warn-bg:#2a2118;--tip-bg:#16273d;
+  --asph:#2b313a;--asph2:#262b33;--paint:#d9dcd6;--walk:#4a4640;--walk2:#423e39;--wall:#3b4048;
+  --car:#ff8a2e;--car-dk:#b24f0c;--glass:#0e161e;--roof:#ff9d52;
+  --pc1:#4f6a86;--pc2:#6a6f77;--pc3:#3f7a70;--pcglass:#141c24;
+  --zone:rgba(62,207,122,.16);--zone-line:#3ecf7a;--mark:#ffc040;--trail:#ffd166;
+}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;min-height:100%}
+[hidden]{display:none!important}
+
+/* ---------- ana ekran ---------- */
+#home{padding:calc(18px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+.brand{display:flex;align-items:center;gap:12px;margin:6px 2px 4px}
+.logo{width:46px;height:46px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;font:800 30px/1 system-ui,sans-serif;box-shadow:0 4px 14px rgba(29,99,201,.35)}
+.brand h1{margin:0;font-size:28px;letter-spacing:-.5px}
+.lead{margin:6px 2px 16px;color:var(--sub)}
+.cards{display:grid;gap:12px}
+.pcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:0 2px 10px rgba(0,0,0,.05);transition:transform .12s}
+.pcard:active{transform:scale(.98)}
+.pcard svg{flex:0 0 64px;height:64px;border-radius:12px}
+.pcard b{display:block;font-size:18px}
+.pcard small{display:block;color:var(--sub);font-size:14px;line-height:1.35;margin-top:2px}
+.lvl{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--tip-bg);color:var(--brand)}
+.lvl.Zor{background:var(--warn-bg);color:var(--warn)}
+.lvl.Kolay{background:rgba(31,157,85,.12);color:var(--ok)}
+.go{margin-left:auto;font-size:22px;color:var(--sub)}
+details.tips{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 14px}
+details.tips summary{cursor:pointer;font-weight:700;padding:10px 0;list-style:none;display:flex;align-items:center;gap:8px}
+details.tips summary::-webkit-details-marker{display:none}
+details.tips summary::after{content:"▾";margin-left:auto;color:var(--sub);transition:transform .2s}
+details[open].tips summary::after{transform:rotate(180deg)}
+details.tips ul{margin:0 0 12px;padding-left:20px}
+details.tips li{margin:6px 0}
+.safe{margin:16px 2px 0;padding:12px 14px;border-radius:14px;background:var(--warn-bg);color:var(--ink);font-size:14px;display:flex;gap:10px}
+.foot{text-align:center;color:var(--sub);font-size:12px;margin-top:18px}
+
+/* ---------- park ekranı ---------- */
+#park{display:flex;flex-direction:column;height:100dvh;height:100vh;height:100dvh}
+.bar{display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top)) 10px 6px}
+.ib{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:20px;flex:0 0 auto}
+.ib[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.bar h2{margin:0 4px;font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage{position:relative;flex:1 1 auto;min-height:200px;margin:0 10px;border-radius:18px;overflow:hidden;background:var(--asph);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{display:flex;align-items:center;gap:10px;padding:8px 12px 2px}
+.wheel{display:flex;align-items:center;gap:8px;min-width:0}
+.wheel svg{width:46px;height:46px;flex:0 0 46px}
+.wheel span{font-size:13px;color:var(--sub);line-height:1.2}
+.wheel b{display:block;color:var(--ink);font-size:15px}
+.gears{display:flex;gap:3px;margin-left:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+.gears i{font-style:normal;font-weight:800;width:26px;height:28px;display:grid;place-items:center;border-radius:8px;color:var(--sub);font-size:14px}
+.gears i.on{background:var(--ink);color:var(--bg)}
+.gears i.on.R{background:#e5484d;color:#fff}
+.gears i.on.D{background:var(--ok);color:#fff}
+.dots{display:flex;gap:5px;justify-content:center;padding:6px 0 0}
+.dots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:all .2s}
+.dots i.on{width:22px;background:var(--brand)}
+.dots i.done{background:var(--brand);opacity:.45}
+.dots i.mis{background:var(--warn);opacity:.5}
+.dots i.mis.on{opacity:1}
+.info{flex:0 1 auto;max-height:44dvh;overflow:auto;padding:6px 12px 4px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.step h3{margin:0 0 4px;font-size:17px;display:flex;gap:8px;align-items:baseline}
+.step h3 em{font-style:normal;font-size:13px;color:var(--brand);font-weight:700;white-space:nowrap}
+.step p{margin:0}
+.note{display:flex;gap:9px;margin-top:8px;padding:9px 12px;border-radius:14px;font-size:14.5px;line-height:1.45}
+.note .ic{font-size:17px;line-height:1.3}
+.note.m{background:var(--tip-bg)}
+.note.w{background:var(--warn-bg)}
+.note b{display:block;font-size:12px;letter-spacing:.3px;text-transform:uppercase;color:var(--sub)}
+.mis{list-style:none;margin:0;padding:0}
+.mis li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:14.5px}
+.mis li b{display:block;font-size:15.5px;margin-bottom:2px}
+.mis li b::before{content:"✗ ";color:#e5484d}
+.ctrl{display:grid;grid-template-columns:1fr 56px 1.35fr;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
+.ctrl button{height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:16px}
+.ctrl .pri{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.ctrl button:disabled{opacity:.4}
+
+/* SVG */
+.asph{fill:var(--asph)}.asph2{fill:var(--asph2)}.walk{fill:var(--walk)}.walk2{stroke:var(--walk2);stroke-width:.05}
+.wall{fill:var(--wall)}
+.paint{stroke:var(--paint);stroke-width:.12;fill:none}
+.dash{stroke:var(--paint);stroke-width:.14;stroke-dasharray:1.2 1.2;fill:none;opacity:.85}
+.curb{stroke:var(--paint);stroke-width:.18;opacity:.9}
+.arrow{fill:var(--paint);opacity:.35}
+.zone{fill:var(--zone)}
+.ghost{fill:none;stroke:var(--zone-line);stroke-width:.09;stroke-dasharray:.35 .25}
+.trail{fill:none;stroke:var(--trail);stroke-width:.12;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.trail.old{opacity:.35}
+.trail.rev{stroke-dasharray:.3 .25}
+.mk line{stroke:var(--mark);stroke-width:.14;stroke-dasharray:.4 .25}
+.mk circle{fill:none;stroke:var(--mark);stroke-width:.12}
+.mk circle.c{fill:var(--mark);stroke:none}
+.mk text,.lbl{font:700 .62px system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.75);stroke-width:.14px;stroke-linejoin:round}
+.mk{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.shadow{fill:#000;opacity:.22}
+.body{stroke-width:.05}
+.me .body{fill:var(--car);stroke:var(--car-dk)}
+.me .roof{fill:var(--roof)}
+.pc1 .body{fill:var(--pc1)}.pc2 .body{fill:var(--pc2)}.pc3 .body{fill:var(--pc3)}
+.pc .body{stroke:rgba(0,0,0,.25)}
+.pc .roof{fill:#fff;opacity:.12}
+.glass{fill:var(--glass)}
+.pc .glass{fill:var(--pcglass)}
+.tyre{fill:#111;opacity:.9}
+.mirror{fill:#1b1b1b}
+.me .mirror{fill:var(--car-dk)}
+.head{fill:#fff6c8}
+.tail{fill:#8a1c1c}
+.tail.on{fill:#ff3030}
+.rev{fill:#5a5a5a}
+.rev.on{fill:#ffffff}
+.sig{fill:#ffb020;opacity:0}
+.sig.on{animation:blink .7s steps(1) infinite}
+@keyframes blink{0%{opacity:1}50%{opacity:0}}
+.glow{fill:#fff;opacity:0}
+.glow.on{opacity:.16}
+@media (max-height:700px){.step{padding:10px 12px}.step h3{font-size:16px}.step p{font-size:15px;line-height:1.42}.note{font-size:13.5px;padding:8px 10px}.hud{padding-top:6px}.wheel svg{width:38px;height:38px;flex-basis:38px}.ctrl button{height:46px}}
+@media (prefers-reduced-motion:reduce){.mk,.sig.on{animation:none}.sig.on{opacity:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="home">
+  <div class="brand"><div class="logo">P</div><h1>Kolay Park</h1></div>
+  <p class="lead">Park etmeyi adım adım, animasyonla öğren. Her adımda direksiyonu ne zaman, ne kadar çevireceğini ve aynada nereye bakacağını gör.</p>
+  <div class="cards" id="cards"></div>
+
+  <details class="tips">
+    <summary>💡 Başlamadan önce</summary>
+    <ul>
+      <li><b>Önce boş bir otoparkta çalış.</b> Araç yerine iki koni ya da su şişesi koy, aralarına park etmeyi dene.</li>
+      <li><b>Hız, yürüme hızından az olsun.</b> Otomatik vitesli araçta gaza basmana gerek yok. Freni hafifçe gevşetmen yeter.</li>
+      <li><b>Aynalarını ayarla.</b> Yan aynalarda aracının kenarı çok az görünmeli. Geri manevrada sağ aynayı biraz aşağı eğmek kaldırımı görmeyi kolaylaştırır.</li>
+      <li><b>Direksiyonu araç dururken çevirmek</b> öğrenirken daha kolaydır. Alıştıkça araç çok yavaş giderken çevirebilirsin.</li>
+      <li><b>Tam kırmak</b> direksiyonu sonuna kadar çevirmektir (çoğu araçta 1,5 tur). Düzeltmek için aynı miktarda geri çevir.</li>
+      <li><b>Arka tekerlekler içeriden döner.</b> Önden girerken aracın arka köşesi, ön köşesinden daha içeriden geçer.</li>
+      <li><b>Olmadıysa yeniden dene.</b> Bir manevrayı düzeltmek için ileri geri gitmek hata değildir.</li>
+    </ul>
+  </details>
+
+  <div class="safe"><span>⚠️</span><span>Bu uygulama öğrenmek içindir. Araç kullanırken telefona bakma. Gerçek park ederken her zaman aynalarını ve çevreni kontrol et.</span></div>
+  <p class="foot">Çizimler temsilidir; ölçüler ortalama bir otomobile göre hesaplanmıştır.</p>
+</section>
+
+<section id="park" hidden>
+  <div class="bar">
+    <button class="ib" id="bBack" aria-label="Ana ekran">←</button>
+    <h2 id="pTitle"></h2>
+    <button class="ib" id="bVoice" aria-label="Sesli anlatım" aria-pressed="false" title="Sesli anlatım">🔈</button>
+  </div>
+  <div class="stage" id="stage"><svg id="svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Park animasyonu"></svg></div>
+  <div class="hud">
+    <div class="wheel">
+      <svg viewBox="-12 -12 24 24" aria-hidden="true"><g id="wheelG">
+        <circle r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/>
+        <circle r="3" fill="currentColor"/>
+        <path d="M-9 1.5 L-3 1 M9 1.5 L3 1 M0 3 L0 9.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cy="-10.2" r="1.6" fill="#e5484d"/>
+      </g></svg>
+      <span>Direksiyon<b id="wheelTxt">Düz</b></span>
+    </div>
+    <div class="gears" id="gears" aria-label="Vites"><i>P</i><i class="R">R</i><i>N</i><i class="D">D</i></div>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="info" id="info"></div>
+  <div class="ctrl">
+    <button id="bPrev">◀ Önceki</button>
+    <button id="bAgain" aria-label="Adımı tekrar oynat" title="Tekrar oynat">↻</button>
+    <button id="bNext" class="pri">Sonraki ▶</button>
+  </div>
+</section>
+
+</div>
+<script src="data.js"></script>
+<script>
+'use strict';
+const {CAR,D,move,center,PARKS}=KP;
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const deg=r=>r*180/Math.PI;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- araç çizimi (yerel: x ileri, arka aks 0) ----------
+function carMarkup(cls,ids=false){
+  const {RO,FO,HW}=CAR,L=RO+FO;
+  const wheel=(x,y,id)=>`<g ${id?`id="${id}"`:''} transform="translate(${x} ${y})"><rect class="tyre" x="-.33" y="-.12" width=".66" height=".24" rx=".08"/></g>`;
+  return `<g class="${cls}">
+    <rect class="shadow" x="${-RO+.08}" y="${-HW+.1}" width="${L}" height="${HW*2}" rx=".4"/>
+    <rect class="body" x="${-RO}" y="${-HW}" width="${L}" height="${HW*2}" rx=".4"/>
+    <rect class="roof" x="-.1" y="-.7" width="1.9" height="1.4" rx=".2"/>
+    <path class="glass" d="M1.8 -.72 L2.42 -.6 Q2.5 0 2.42 .6 L1.8 .72 Z"/>
+    <path class="glass" d="M-.12 -.7 L-.5 -.62 Q-.56 0 -.5 .62 L-.12 .7 Z"/>
+    <rect class="mirror" x="1.86" y="${-HW-.16}" width=".2" height=".2" rx=".05"/>
+    <rect class="mirror" x="1.86" y="${HW-.04}" width=".2" height=".2" rx=".05"/>
+    <rect class="head" x="${FO-.16}" y="-.78" width=".14" height=".3" rx=".05"/>
+    <rect class="head" x="${FO-.16}" y=".48" width=".14" height=".3" rx=".05"/>
+    <rect class="tail" x="${-RO+.02}" y="-.8" width=".14" height=".32" rx=".05"/>
+    <rect class="tail" x="${-RO+.02}" y=".48" width=".14" height=".32" rx=".05"/>
+    <rect class="rev" x="${-RO+.02}" y="-.46" width=".12" height=".16" rx=".04"/>
+    <rect class="rev" x="${-RO+.02}" y=".3" width=".12" height=".16" rx=".04"/>
+    <circle class="sig" cx="${FO-.12}" cy="${HW-.06}" r=".14"/>
+    <circle class="sig" cx="${-RO+.12}" cy="${HW-.06}" r=".14"/>
+    <circle class="sig" cx="1.96" cy="${HW+.06}" r=".09"/>
+    ${wheel(0,-.78)}${wheel(0,.78)}${wheel(CAR.WB,-.78,ids?'fwL':'')}${wheel(CAR.WB,.78,ids?'fwR':'')}
+  </g>`;
+}
+const poseT=p=>`translate(${p.x.toFixed(3)} ${p.y.toFixed(3)}) rotate(${deg(p.th).toFixed(2)})`;
+const f=n=>+n.toFixed(3);
+
+// ---------- sahne ----------
+function sceneMarkup(m){
+  const [vx0,vy0,vw0,vh0]=m.view,sc=m.scene;let s='';
+  // ekran oranı farklı olsa da sahne kenarlara kadar devam etsin
+  const vx=vx0-20,vy=vy0-20,vw=vw0+40,vh=vh0+40;
+  s+=`<rect class="asph" x="${vx-1}" y="${vy-1}" width="${vw+2}" height="${vh+2}"/>`;
+  if(sc.type==='street'){
+    s+=`<rect class="walk" x="${sc.curb}" y="${vy-1}" width="${vx+vw-sc.curb+1}" height="${vh+2}"/>`;
+    for(let y=Math.floor(vy);y<vy+vh+1;y+=1.2)s+=`<line class="walk2" x1="${sc.curb}" y1="${y}" x2="${vx+vw+1}" y2="${y}"/>`;
+    s+=`<line class="curb" x1="${sc.curb}" y1="${vy-1}" x2="${sc.curb}" y2="${vy+vh+1}"/>`;
+    s+=`<line class="dash" x1="${sc.lane}" y1="${vy-1}" x2="${sc.lane}" y2="${vy+vh+1}"/>`;
+    s+=arrow(3.3,vy0+vh0-2.2);
+    s+=`<rect class="zone" x="6.8" y="0.65" width="${sc.curb-6.8}" height="7.3" rx=".2"/>`;
+  }else if(sc.type==='lot'){
+    const [a0,a1]=sc.aisle;
+    s+=`<rect class="wall" x="${sc.wall}" y="${vy-1}" width="${vx+vw-sc.wall+1}" height="${vh+2}"/>`;
+    s+=`<rect class="asph2" x="${a0}" y="${vy-1}" width="${a1-a0}" height="${vh+2}"/>`;
+    s+=`<rect class="wall" x="${vx-1}" y="${vy-1}" width="${a0-5-vx+1}" height="${vh+2}"/>`;
+    for(let k=-12;k<=12;k++){const y=-1.25+k*2.5;
+      s+=`<line class="paint" x1="${a1}" y1="${y}" x2="${sc.wall}" y2="${y}"/>`;
+      s+=`<line class="paint" x1="${a0-5}" y1="${y}" x2="${a0}" y2="${y}"/>`;}
+    s+=`<line class="paint" x1="${sc.wall}" y1="${vy-1}" x2="${sc.wall}" y2="${vy+vh+1}"/>`;
+    s+=arrow((a0+a1)/2,vy0+vh0-2.2)+arrow((a0+a1)/2,vy0+2.8);
+    s+=`<rect class="zone" x="${a1}" y="-1.25" width="${sc.wall-a1}" height="2.5"/>`;
+  }else if(sc.type==='angled'){
+    const [a0,a1]=sc.aisle,c=sc.center,P=sc.pitch;
+    s+=`<rect class="wall" x="${sc.back}" y="${vy-1}" width="${vx+vw-sc.back+1}" height="${vh+2}"/>`;
+    s+=`<rect class="asph2" x="${a0}" y="${vy-1}" width="${a1-a0}" height="${vh+2}"/>`;
+    const Qy=k=>c.y+P/2+k*P;
+    for(let k=-12;k<=12;k++)s+=`<line class="paint" x1="${a1}" y1="${f(Qy(k)+(c.x-a1))}" x2="${sc.back}" y2="${f(Qy(k)-(sc.back-c.x))}"/>`;
+    s+=`<line class="paint" x1="${sc.back}" y1="${vy-1}" x2="${sc.back}" y2="${vy+vh+1}"/>`;
+    s+=arrow((a0+a1)/2,vy0+vh0-2.2)+arrow((a0+a1)/2,vy0+2.8);
+    s+=`<polygon class="zone" points="${a1},${f(Qy(0)+(c.x-a1))} ${sc.back},${f(Qy(0)-(sc.back-c.x))} ${sc.back},${f(Qy(-1)-(sc.back-c.x))} ${a1},${f(Qy(-1)+(c.x-a1))}"/>`;
+  }
+  return s;
+}
+const arrow=(x,y)=>`<path class="arrow" d="M${x} ${y-1.1} L${x+.6} ${y-.3} L${x+.22} ${y-.3} L${x+.22} ${y+1} L${x-.22} ${y+1} L${x-.22} ${y-.3} L${x-.6} ${y-.3} Z"/>`;
+
+// ---------- adımların zaman çizelgesi ----------
+function phases(st){
+  const out=[];let s=st.s0,p={...st.p0};
+  for(const g of st.segs){
+    if(g.s!==s){out.push({k:'steer',from:s,to:g.s,p:{...p},dur:.45+.35*Math.abs(g.s-s)});s=g.s}
+    if(g.d){const dur=Math.max(.6,Math.abs(g.d)/(g.d>0?1.6:1.05));out.push({k:'move',s,d:g.d,p:{...p},dur});p=move(p,s,g.d)}
+  }
+  return out;
+}
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+// adım boyunca araç merkezinin izi
+function trailOf(st){
+  const pts=[];let p={...st.p0};const c=center(p);pts.push(c);let rev=false;
+  for(const g of st.segs){if(!g.d)continue;rev=g.d<0;const n=Math.max(2,Math.ceil(Math.abs(g.d)/.15));
+    for(let i=1;i<=n;i++){const q=move(p,g.s,g.d*i/n);pts.push(center(q))}p=move(p,g.s,g.d)}
+  return {pts,rev};
+}
+
+// ---------- durum ----------
+let M=null,idx=0,mode='step',anim=null,voice=localStorage.getItem('kp-ses')==='1';
+const svg=$('svg');
+
+function build(m){
+  const [vx,vy,vw,vh]=m.view;
+  svg.setAttribute('viewBox',`${vx} ${vy} ${vw} ${vh}`);
+  svg.innerHTML=`<g>${sceneMarkup(m)}</g>
+    <g id="trailG"></g>
+    <g transform="${poseT(m.final)}"><rect class="ghost" x="${-CAR.RO}" y="${-CAR.HW}" width="${CAR.RO+CAR.FO}" height="${CAR.HW*2}" rx=".4"/></g>
+    ${m.parked.map(p=>`<g transform="${poseT(p)}">${carMarkup('pc pc'+p.c)}</g>`).join('')}
+    <g id="mkG"></g>
+    <g id="carG">${carMarkup('me',true)}</g>`;
+  m.trails=m.steps.map(trailOf);
+}
+
+function drawTrails(upto,partial){
+  let s='';
+  for(let i=0;i<upto;i++){const t=M.trails[i];if(t.pts.length>1)s+=`<polyline class="trail old${t.rev?' rev':''}" points="${t.pts.map(q=>f(q.x)+','+f(q.y)).join(' ')}"/>`}
+  if(partial&&partial.length>1)s+=`<polyline class="trail${M.trails[upto].rev?' rev':''}" points="${partial.map(q=>f(q.x)+','+f(q.y)).join(' ')}"/>`;
+  $('trailG').innerHTML=s;
+}
+function drawMarks(st){
+  let s='';
+  for(const k of (st?st.marks:[])||[]){
+    if(k.t==='line'){const [x1,y1]=k.a,[x2,y2]=k.b;s+=`<g class="mk"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`+label(k.label,(x1+x2)/2,Math.min(y1,y2)-.35,x1===x2)+'</g>'}
+    else if(k.t==='dot'){const [x,y]=k.p;s+=`<g class="mk"><circle r=".55" cx="${x}" cy="${y}"/><circle class="c" r=".14" cx="${x}" cy="${y}"/>`+label(k.label,x,y-.8)+'</g>'}
+  }
+  $('mkG').innerHTML=s;
+}
+function label(t,x,y,vert){if(!t)return'';const [vx,,vw]=M.view;const w=t.length*.34;
+  let cx=Math.min(Math.max(x,vx+w/2+.2),vx+vw-w/2-.2);if(vert){cx=Math.min(x-.3-w/2,cx)}
+  return `<text x="${f(cx)}" y="${f(y)}" text-anchor="middle">${t}</text>`}
+
+function setCar(p,steer,{moving=false,gear='P',signal=false}={}){
+  $('carG').setAttribute('transform',poseT(p));
+  const a=(steer*32).toFixed(1);
+  $('fwL').setAttribute('transform',`translate(${CAR.WB} -.78) rotate(${a})`);
+  $('fwR').setAttribute('transform',`translate(${CAR.WB} .78) rotate(${a})`);
+  const tails=$('carG').querySelectorAll('.tail'),revs=$('carG').querySelectorAll('.rev'),sigs=$('carG').querySelectorAll('.sig');
+  tails.forEach(e=>e.classList.toggle('on',!moving&&gear!=='P'));
+  revs.forEach(e=>e.classList.toggle('on',gear==='R'));
+  sigs.forEach(e=>e.classList.toggle('on',signal));
+  $('wheelG').setAttribute('transform',`rotate(${(steer*135).toFixed(1)})`);
+}
+const wheelText=s=>s===0?'Düz':Math.abs(s)===1?(s>0?'Tam sağa':'Tam sola'):(s>0?'Biraz sağa':'Biraz sola');
+function setGear(g){[...$('gears').children].forEach(e=>e.classList.toggle('on',e.textContent===g))}
+
+// ---------- adım gösterimi ----------
+function show(i,animate=true){
+  stop();idx=i;mode='step';const st=M.steps[i];
+  setGear(st.gear);$('wheelTxt').textContent=wheelText(st.steer);
+  drawMarks(st);dots();
+  const n=M.steps.length;
+  $('info').innerHTML=`<div class="step"><h3><em>Adım ${i+1}/${n}</em>${st.title}</h3><p>${st.text}</p></div>
+    <div class="note m"><span class="ic">🪞</span><span><b>Ayna ve bakış</b>${st.mirror}</span></div>
+    <div class="note w"><span class="ic">⚠️</span><span><b>Dikkat</b>${st.warn}</span></div>`;
+  $('info').scrollTop=0;
+  $('bPrev').disabled=i===0;$('bNext').textContent=i===n-1?'Sık hatalar ▶':'Sonraki ▶';
+  speak(`${st.title}. ${st.text} ${st.mirror}`);
+  const opts={gear:st.gear,signal:i===0};
+  if(!animate||reduce){drawTrails(i+1);setCar(st.p1,st.s1,opts);$('wheelTxt').textContent=wheelText(st.s1);return}
+  drawTrails(i,[]);setCar(st.p0,st.s0,opts);
+  const ph=phases(st);let k=0,t0=null;const partial=[center(st.p0)];
+  const tick=ts=>{
+    if(t0===null)t0=ts+250;
+    if(ts<t0){anim=requestAnimationFrame(tick);return}
+    const P=ph[k];if(!P){setCar(st.p1,st.s1,opts);drawTrails(i+1);anim=null;return}
+    const u=Math.min(1,(ts-t0)/1000/P.dur);
+    if(P.k==='steer'){const s=P.from+(P.to-P.from)*ease(u);setCar(P.p,s,opts);$('wheelTxt').textContent=wheelText(u<1?P.to:P.to)}
+    else{const q=move(P.p,P.s,P.d*ease(u));setCar(q,P.s,{...opts,moving:u<1});partial.push(center(q));drawTrails(i,partial)}
+    if(u>=1){k++;t0=ts}
+    anim=requestAnimationFrame(tick);
+  };
+  anim=requestAnimationFrame(tick);
+}
+function stop(){if(anim)cancelAnimationFrame(anim);anim=null;if('speechSynthesis' in window)speechSynthesis.cancel()}
+function showMistakes(){
+  stop();mode='mis';const last=M.steps[M.steps.length-1];
+  drawMarks(null);drawTrails(M.steps.length);setCar(last.p1,0,{gear:'P'});setGear('P');$('wheelTxt').textContent='Düz';dots();
+  $('info').innerHTML=`<div class="step" style="margin-bottom:8px"><h3>Sık yapılan hatalar</h3><p>Acemi sürücülerin ${M.name.toLocaleLowerCase('tr')} yaparken en çok yaptığı hatalar ve çözümleri:</p></div>
+    <ul class="mis">${M.mistakes.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul>`;
+  $('info').scrollTop=0;$('bPrev').disabled=false;$('bNext').textContent='Baştan izle ↺';
+  speak('Sık yapılan hatalar. '+M.mistakes.map(([a,b])=>a+'. '+b).join(' '));
+}
+function dots(){
+  const n=M.steps.length;
+  $('dots').innerHTML=M.steps.map((_,j)=>`<i class="${mode==='step'&&j===idx?'on':(mode==='mis'||j<idx)?'done':''}"></i>`).join('')+`<i class="mis${mode==='mis'?' on':''}"></i>`;
+}
+
+// ---------- sesli anlatım ----------
+let trVoice=null;
+function pickVoice(){if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices();trVoice=v.find(x=>/^tr/i.test(x.lang))||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(t){
+  if(!voice||!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t.replace(/R'ye/g,'R konumuna').replace(/D'ye/g,'D konumuna').replace(/P'ye/g,'P konumuna').replace(/(\d),(\d)/g,'$1 virgül $2').replace(/–/g,' ile '));
+  u.lang='tr-TR';if(trVoice)u.voice=trVoice;u.rate=.95;speechSynthesis.speak(u);
+}
+function setVoiceBtn(){$('bVoice').setAttribute('aria-pressed',voice);$('bVoice').textContent=voice?'🔊':'🔈'}
+$('bVoice').onclick=()=>{
+  if(!('speechSynthesis' in window)){alert('Bu tarayıcı sesli anlatımı desteklemiyor.');return}
+  voice=!voice;localStorage.setItem('kp-ses',voice?'1':'0');setVoiceBtn();
+  if(voice){const st=M.steps[idx];if(mode==='mis')showMistakes();else speak(`${st.title}. ${st.text} ${st.mirror}`)}else speechSynthesis.cancel();
+};
+
+// ---------- gezinme ----------
+$('bNext').onclick=()=>{if(mode==='mis')show(0);else if(idx<M.steps.length-1)show(idx+1);else showMistakes()};
+$('bPrev').onclick=()=>{if(mode==='mis')show(M.steps.length-1);else if(idx>0)show(idx-1)};
+$('bAgain').onclick=()=>{if(mode==='mis')show(0);else show(idx)};
+$('bBack').onclick=()=>{if(history.state&&history.state.kp)history.back();else location.hash=''};
+document.addEventListener('keydown',e=>{if($('park').hidden)return;if(e.key==='ArrowRight')$('bNext').click();else if(e.key==='ArrowLeft'&&!$('bPrev').disabled)$('bPrev').click();else if(e.key==='Escape')$('bBack').click()});
+// kaydırarak adım değiştir
+(()=>{let sx=null,sy=0;const el=$('stage');
+  el.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  el.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx<0)$('bNext').click();else if(!$('bPrev').disabled)$('bPrev').click()}},{passive:true});
+})();
+
+function route(){
+  const id=location.hash.slice(1);const m=PARKS.find(x=>x.id===id);
+  if(!m){stop();M=null;$('park').hidden=true;$('home').hidden=false;document.title='Kolay Park';return}
+  M=m;$('home').hidden=true;$('park').hidden=false;$('pTitle').textContent=m.name;document.title=m.name+' · Kolay Park';
+  build(m);setVoiceBtn();show(0);
+}
+window.addEventListener('hashchange',route);
+
+// ---------- ana ekran kartları ----------
+function miniIcon(m){
+  // kartta son konumu gösteren küçük çizim
+  const [vx,vy,vw,vh]=m.view;const pad=1;
+  const fx=m.final,xs=[fx.x-5,fx.x+5],ys=[fx.y-5,fx.y+5];
+  return `<svg viewBox="${xs[0]} ${ys[0]} 10 10" aria-hidden="true"><defs><clipPath id="c${m.id}"><rect x="${xs[0]}" y="${ys[0]}" width="10" height="10"/></clipPath></defs><g clip-path="url(#c${m.id})">${sceneMarkup(m)}${m.parked.map(p=>`<g transform="${poseT(p)}">${carMarkup('pc pc'+p.c)}</g>`).join('')}<g transform="${poseT(fx)}">${carMarkup('me')}</g></g></svg>`;
+}
+$('cards').innerHTML=PARKS.map(m=>`<button class="pcard" data-id="${m.id}">${miniIcon(m)}<span><b>${m.name}</b><small>${m.short}</small><span class="lvl ${m.level}">${m.level}</span></span><span class="go">›</span></button>`).join('');
+$('cards').onclick=e=>{const b=e.target.closest('.pcard');if(!b)return;history.pushState({kp:1},'','#'+b.dataset.id);route()};
+
+route();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
