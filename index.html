@@ -70,44 +70,42 @@ details.tips li{margin:6px 0}
 
 /* ---------- park ekranı ---------- */
 #park{display:flex;flex-direction:column;height:100dvh;height:100vh;height:100dvh}
-.bar{display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top)) 10px 6px}
-.ib{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:20px;flex:0 0 auto}
+.bar{display:flex;align-items:center;gap:6px;padding:calc(clamp(4px,1vh,8px) + env(safe-area-inset-top)) 10px clamp(4px,.8vh,6px)}
+.ib{width:clamp(38px,5vh,42px);height:clamp(38px,5vh,42px);border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:20px;flex:0 0 auto}
 .ib[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
 .bar h2{margin:0 4px;font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stage{position:relative;flex:1 1 auto;min-height:200px;margin:0 10px;border-radius:18px;overflow:hidden;background:var(--asph);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
-.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hud{display:flex;align-items:center;gap:10px;padding:8px 12px 2px}
-.wheel{display:flex;align-items:center;gap:8px;min-width:0}
-.wheel svg{width:46px;height:46px;flex:0 0 46px}
-.wheel span{font-size:13px;color:var(--sub);line-height:1.2}
-.wheel b{display:block;color:var(--ink);font-size:15px}
-.gears{display:flex;gap:3px;margin-left:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
-.gears i{font-style:normal;font-weight:800;width:26px;height:28px;display:grid;place-items:center;border-radius:8px;color:var(--sub);font-size:14px}
+.stage{position:relative;flex:1 1 0;min-height:max(150px,27vh);margin:0 10px;border-radius:18px;overflow:hidden;background:var(--asph);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:8px;right:8px;top:8px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;pointer-events:none}
+.wheel{display:flex;align-items:center;gap:7px;min-width:0;background:var(--card);border-radius:14px;padding:4px 10px 4px 5px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.wheel svg{width:clamp(30px,4.4vh,40px);height:clamp(30px,4.4vh,40px);flex:0 0 auto}
+.wheel span{font-size:11.5px;color:var(--sub);line-height:1.15}
+.wheel b{display:block;color:var(--ink);font-size:14px}
+.gears{display:flex;gap:3px;flex:0 0 auto;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.18);border-radius:12px;padding:3px}
+.gears i{font-style:normal;font-weight:800;width:clamp(22px,3vh,26px);height:clamp(24px,3.3vh,28px);display:grid;place-items:center;border-radius:8px;color:var(--sub);font-size:14px}
 .gears i.on{background:var(--ink);color:var(--bg)}
 .gears i.on.R{background:#e5484d;color:#fff}
 .gears i.on.D{background:var(--ok);color:#fff}
-.dots{display:flex;gap:5px;justify-content:center;padding:6px 0 0}
+.dots{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;gap:5px;background:var(--card);padding:5px 8px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.18);pointer-events:none}
 .dots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:all .2s}
 .dots i.on{width:22px;background:var(--brand)}
 .dots i.done{background:var(--brand);opacity:.45}
 .dots i.mis{background:var(--warn);opacity:.5}
 .dots i.mis.on{opacity:1}
-.info{flex:0 1 auto;max-height:44dvh;overflow:auto;padding:6px 12px 4px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
-.step h3{margin:0 0 4px;font-size:17px;display:flex;gap:8px;align-items:baseline}
-.step h3 em{font-style:normal;font-size:13px;color:var(--brand);font-weight:700;white-space:nowrap}
-.step p{margin:0}
-.note{display:flex;gap:9px;margin-top:8px;padding:9px 12px;border-radius:14px;font-size:14.5px;line-height:1.45}
-.note .ic{font-size:17px;line-height:1.3}
+.info{flex:0 1 auto;overflow:auto;padding:clamp(4px,.8vh,8px) 12px 0;font-size:clamp(14px,2vh,16px)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(8px,1.2vh,12px) 14px}
+.step h3{margin:0 0 2px;font-size:1.06em;line-height:1.3;display:flex;gap:8px;align-items:baseline}
+.step h3 em{font-style:normal;font-size:.8em;color:var(--brand);font-weight:700;white-space:nowrap}
+.step p{margin:0;line-height:1.42}
+.note{display:flex;gap:8px;margin-top:clamp(5px,.8vh,8px);padding:clamp(6px,.9vh,9px) 12px;border-radius:14px;font-size:.9em;line-height:1.4}
+.note .ic{font-size:1.1em;line-height:1.3}
 .note.m{background:var(--tip-bg)}
 .note.w{background:var(--warn-bg)}
-.note b{display:block;font-size:12px;letter-spacing:.3px;text-transform:uppercase;color:var(--sub)}
+.note b{font-weight:700}
 .mis{list-style:none;margin:0;padding:0}
 .mis li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:14.5px}
-.mis li b{display:block;font-size:15.5px;margin-bottom:2px}
-.mis li b::before{content:"✗ ";color:#e5484d}
-.ctrl{display:grid;grid-template-columns:1fr 56px 1.35fr;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
-.ctrl button{height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:16px}
+.ctrl{display:grid;grid-template-columns:1fr 56px 1.35fr;gap:8px;padding:clamp(6px,1vh,8px) 12px calc(clamp(6px,1.2vh,10px) + env(safe-area-inset-bottom))}
+.ctrl button{height:clamp(44px,6vh,50px);border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:16px}
 .ctrl .pri{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
 .ctrl button:disabled{opacity:.4}
 
@@ -151,7 +149,16 @@ details.tips li{margin:6px 0}
 @keyframes blink{0%{opacity:1}50%{opacity:0}}
 .glow{fill:#fff;opacity:0}
 .glow.on{opacity:.16}
-@media (max-height:700px){.step{padding:10px 12px}.step h3{font-size:16px}.step p{font-size:15px;line-height:1.42}.note{font-size:13.5px;padding:8px 10px}.hud{padding-top:6px}.wheel svg{width:38px;height:38px;flex-basis:38px}.ctrl button{height:46px}}
+.mis li{padding:0;margin-bottom:clamp(5px,.8vh,8px);font-size:.9em;line-height:1.38}
+.mis summary{list-style:none;cursor:pointer;padding:clamp(8px,1.2vh,11px) 12px;font-weight:700;font-size:1.04em;display:flex;gap:6px}
+.mis summary::-webkit-details-marker{display:none}
+.mis summary::before{content:"✗";color:#e5484d}
+.mis summary::after{content:"▾";margin-left:auto;color:var(--sub);transition:transform .2s}
+.mis details[open] summary::after{transform:rotate(180deg)}
+.mis details p{margin:0;padding:0 12px 10px 30px}
+#park.mode-mis .stage{min-height:0}
+#park.mode-mis .hud{display:none}
+#park.mode-mis .stage{min-height:0}
 @media (prefers-reduced-motion:reduce){.mk,.sig.on{animation:none}.sig.on{opacity:1}}
 </style>
 </head>
@@ -186,20 +193,21 @@ details.tips li{margin:6px 0}
     <h2 id="pTitle"></h2>
     <button class="ib" id="bVoice" aria-label="Sesli anlatım" aria-pressed="false" title="Sesli anlatım">🔈</button>
   </div>
-  <div class="stage" id="stage"><svg id="svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Park animasyonu"></svg></div>
+  <div class="stage" id="stage"><svg id="svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Park animasyonu"></svg>
   <div class="hud">
-    <div class="wheel">
-      <svg viewBox="-12 -12 24 24" aria-hidden="true"><g id="wheelG">
-        <circle r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/>
-        <circle r="3" fill="currentColor"/>
-        <path d="M-9 1.5 L-3 1 M9 1.5 L3 1 M0 3 L0 9.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-        <circle cy="-10.2" r="1.6" fill="#e5484d"/>
-      </g></svg>
-      <span>Direksiyon<b id="wheelTxt">Düz</b></span>
+      <div class="wheel">
+        <svg viewBox="-12 -12 24 24" aria-hidden="true"><g id="wheelG">
+          <circle r="10.2" fill="none" stroke="currentColor" stroke-width="2.6"/>
+          <circle r="3" fill="currentColor"/>
+          <path d="M-9 1.5 L-3 1 M9 1.5 L3 1 M0 3 L0 9.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cy="-10.2" r="1.6" fill="#e5484d"/>
+        </g></svg>
+        <span>Direksiyon<b id="wheelTxt">Düz</b></span>
+      </div>
+      <div class="gears" id="gears" aria-label="Vites"><i>P</i><i class="R">R</i><i>N</i><i class="D">D</i></div>
     </div>
-    <div class="gears" id="gears" aria-label="Vites"><i>P</i><i class="R">R</i><i>N</i><i class="D">D</i></div>
+    <div class="dots" id="dots"></div>
   </div>
-  <div class="dots" id="dots"></div>
   <div class="info" id="info"></div>
   <div class="ctrl">
     <button id="bPrev">◀ Önceki</button>
@@ -312,8 +320,8 @@ function build(m){
     <g id="trailG"></g>
     <g transform="${poseT(m.final)}"><rect class="ghost" x="${-CAR.RO}" y="${-CAR.HW}" width="${CAR.RO+CAR.FO}" height="${CAR.HW*2}" rx=".4"/></g>
     ${m.parked.map(p=>`<g transform="${poseT(p)}">${carMarkup('pc pc'+p.c)}</g>`).join('')}
-    <g id="mkG"></g>
-    <g id="carG">${carMarkup('me',true)}</g>`;
+    <g id="carG">${carMarkup('me',true)}</g>
+    <g id="mkG"></g>`;
   m.trails=m.steps.map(trailOf);
 }
 
@@ -351,14 +359,14 @@ function setGear(g){[...$('gears').children].forEach(e=>e.classList.toggle('on',
 
 // ---------- adım gösterimi ----------
 function show(i,animate=true){
-  stop();idx=i;mode='step';const st=M.steps[i];
+  stop();idx=i;mode='step';$('park').classList.remove('mode-mis');const st=M.steps[i];
   setGear(st.gear);$('wheelTxt').textContent=wheelText(st.steer);
   drawMarks(st);dots();
   const n=M.steps.length;
   $('info').innerHTML=`<div class="step"><h3><em>Adım ${i+1}/${n}</em>${st.title}</h3><p>${st.text}</p></div>
-    <div class="note m"><span class="ic">🪞</span><span><b>Ayna ve bakış</b>${st.mirror}</span></div>
-    <div class="note w"><span class="ic">⚠️</span><span><b>Dikkat</b>${st.warn}</span></div>`;
-  $('info').scrollTop=0;
+    <div class="note m"><span class="ic">🪞</span><span><b>Ayna:</b> ${st.mirror}</span></div>
+    <div class="note w"><span class="ic">⚠️</span><span><b>Dikkat:</b> ${st.warn}</span></div>`;
+  $('info').scrollTop=0;fit();
   $('bPrev').disabled=i===0;$('bNext').textContent=i===n-1?'Sık hatalar ▶':'Sonraki ▶';
   speak(`${st.title}. ${st.text} ${st.mirror}`);
   const opts={gear:st.gear,signal:i===0};
@@ -377,13 +385,22 @@ function show(i,animate=true){
   };
   anim=requestAnimationFrame(tick);
 }
+// yazılar sığmazsa yazı boyunu biraz küçült (en çok %18)
+function fit(){
+  const el=$('info');el.style.fontSize='';
+  const base=parseFloat(getComputedStyle(el).fontSize);let k=1;
+  while(el.scrollHeight>el.clientHeight+1&&k>.82){k-=.03;el.style.fontSize=(base*k).toFixed(2)+'px'}
+}
+addEventListener('resize',()=>{if(M)fit()});
 function stop(){if(anim)cancelAnimationFrame(anim);anim=null;if('speechSynthesis' in window)speechSynthesis.cancel()}
 function showMistakes(){
-  stop();mode='mis';const last=M.steps[M.steps.length-1];
+  stop();mode='mis';$('park').classList.add('mode-mis');const last=M.steps[M.steps.length-1];
   drawMarks(null);drawTrails(M.steps.length);setCar(last.p1,0,{gear:'P'});setGear('P');$('wheelTxt').textContent='Düz';dots();
-  $('info').innerHTML=`<div class="step" style="margin-bottom:8px"><h3>Sık yapılan hatalar</h3><p>Acemi sürücülerin ${M.name.toLocaleLowerCase('tr')} yaparken en çok yaptığı hatalar ve çözümleri:</p></div>
-    <ul class="mis">${M.mistakes.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul>`;
-  $('info').scrollTop=0;$('bPrev').disabled=false;$('bNext').textContent='Baştan izle ↺';
+  $('info').innerHTML=`<div class="step" style="margin-bottom:8px"><h3>Sık yapılan hatalar</h3><p>Çözümü görmek için hataya dokun.</p></div>
+    <ul class="mis">${M.mistakes.map(([a,b])=>`<li><details><summary>${a}</summary><p>${b}</p></details></li>`).join('')}</ul>`;
+  $('info').scrollTop=0;fit();$('bPrev').disabled=false;
+  // aynı anda tek hata açık kalsın
+  $('info').querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$('info').querySelectorAll('details').forEach(o=>{if(o!==d)o.open=false})}));$('bNext').textContent='Baştan izle ↺';
   speak('Sık yapılan hatalar. '+M.mistakes.map(([a,b])=>a+'. '+b).join(' '));
 }
 function dots(){
