@@ -42,31 +42,33 @@ button{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:560px;margin:0 auto;min-height:100%}
 [hidden]{display:none!important}
 
-/* ---------- ana ekran ---------- */
-#home{padding:calc(18px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
-.brand{display:flex;align-items:center;gap:12px;margin:6px 2px 4px}
-.logo{width:46px;height:46px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;font:800 30px/1 system-ui,sans-serif;box-shadow:0 4px 14px rgba(29,99,201,.35)}
-.brand h1{margin:0;font-size:28px;letter-spacing:-.5px}
-.lead{margin:6px 2px 16px;color:var(--sub)}
-.cards{display:grid;gap:12px}
-.pcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:0 2px 10px rgba(0,0,0,.05);transition:transform .12s}
+/* ---------- ana ekran (tek sayfa) ---------- */
+#home{display:flex;flex-direction:column;height:100vh;height:100dvh;padding:calc(clamp(8px,2vh,18px) + env(safe-area-inset-top)) 14px calc(clamp(8px,1.6vh,16px) + env(safe-area-inset-bottom));gap:clamp(6px,1.4vh,12px)}
+.brand{display:flex;align-items:center;gap:10px;margin:0 2px}
+.logo{width:clamp(36px,5.4vh,46px);height:clamp(36px,5.4vh,46px);border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;font:800 clamp(24px,3.6vh,30px)/1 system-ui,sans-serif;box-shadow:0 4px 14px rgba(29,99,201,.35)}
+.brand h1{margin:0;font-size:clamp(23px,3.4vh,28px);letter-spacing:-.5px}
+.lead{margin:0 2px;color:var(--sub);font-size:clamp(14px,2vh,16px);line-height:1.4}
+.cards{flex:1 1 0;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(8px,1.4vh,12px)}
+.pcard{display:flex;flex-direction:column;min-height:0;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 2px 10px rgba(0,0,0,.05);transition:transform .12s;overflow:hidden}
 .pcard:active{transform:scale(.98)}
-.pcard svg{flex:0 0 64px;height:64px;border-radius:12px}
-.pcard b{display:block;font-size:18px}
-.pcard small{display:block;color:var(--sub);font-size:14px;line-height:1.35;margin-top:2px}
-.lvl{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--tip-bg);color:var(--brand)}
+.pcard svg{flex:1 1 0;min-height:40px;width:100%;border-radius:12px;display:block}
+.pcard .tx{padding:clamp(5px,1vh,8px) 4px 2px}
+.pcard b{display:block;font-size:clamp(14.5px,2.1vh,17px);line-height:1.2}
+.pcard small{display:block;color:var(--sub);font-size:clamp(12px,1.7vh,13.5px);line-height:1.3;margin-top:2px}
+.lvl{display:inline-block;margin-top:clamp(3px,.7vh,6px);font-size:12px;font-weight:700;padding:1px 9px;border-radius:99px;background:var(--tip-bg);color:var(--brand)}
 .lvl.Zor{background:var(--warn-bg);color:var(--warn)}
 .lvl.Kolay{background:rgba(31,157,85,.12);color:var(--ok)}
-.go{margin-left:auto;font-size:22px;color:var(--sub)}
-details.tips{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 14px}
-details.tips summary{cursor:pointer;font-weight:700;padding:10px 0;list-style:none;display:flex;align-items:center;gap:8px}
-details.tips summary::-webkit-details-marker{display:none}
-details.tips summary::after{content:"▾";margin-left:auto;color:var(--sub);transition:transform .2s}
-details[open].tips summary::after{transform:rotate(180deg)}
-details.tips ul{margin:0 0 12px;padding-left:20px}
-details.tips li{margin:6px 0}
-.safe{margin:16px 2px 0;padding:12px 14px;border-radius:14px;background:var(--warn-bg);color:var(--ink);font-size:14px;display:flex;gap:10px}
-.foot{text-align:center;color:var(--sub);font-size:12px;margin-top:18px}
+.homebot{display:flex;gap:8px;align-items:stretch}
+.tipsbtn{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:0 12px;font-weight:700;font-size:14px}
+.safe{flex:1;margin:0;padding:clamp(6px,1vh,10px) 12px;border-radius:14px;background:var(--warn-bg);color:var(--ink);font-size:clamp(12px,1.65vh,13.5px);line-height:1.35;display:flex;gap:8px;align-items:center}
+#tips{border:0;border-radius:20px;padding:0;max-width:520px;width:calc(100% - 24px);max-height:calc(100dvh - 40px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#tips::backdrop{background:rgba(0,0,0,.45)}
+#tips h3{margin:0;padding:16px 18px 4px;font-size:19px}
+#tips ul{margin:0;padding:4px 18px 4px 36px}
+#tips li{margin:8px 0;font-size:15px;line-height:1.45}
+#tips .foot{color:var(--sub);font-size:12.5px;padding:4px 18px 0;margin:0}
+#tips form{padding:12px 18px 16px}
+#tips form button{width:100%;height:48px;border-radius:14px;border:0;background:var(--brand);color:#fff;font-weight:700;font-size:16px}
 
 /* ---------- park ekranı ---------- */
 #park{display:flex;flex-direction:column;height:100dvh;height:100vh;height:100dvh}
@@ -167,11 +169,14 @@ details.tips li{margin:6px 0}
 
 <section id="home">
   <div class="brand"><div class="logo">P</div><h1>Kolay Park</h1></div>
-  <p class="lead">Park etmeyi adım adım, animasyonla öğren. Her adımda direksiyonu ne zaman, ne kadar çevireceğini ve aynada nereye bakacağını gör.</p>
+  <p class="lead">Park etmeyi adım adım, animasyonla öğren. Bir park türü seç:</p>
   <div class="cards" id="cards"></div>
-
-  <details class="tips">
-    <summary>💡 Başlamadan önce</summary>
+  <div class="homebot">
+    <button class="tipsbtn" id="bTips">💡 İpuçları</button>
+    <div class="safe"><span>⚠️</span><span>Öğrenmek içindir. Araç kullanırken telefona bakma.</span></div>
+  </div>
+  <dialog id="tips">
+    <h3>💡 Başlamadan önce</h3>
     <ul>
       <li><b>Önce boş bir otoparkta çalış.</b> Araç yerine iki koni ya da su şişesi koy, aralarına park etmeyi dene.</li>
       <li><b>Hız, yürüme hızından az olsun.</b> Otomatik vitesli araçta gaza basmana gerek yok. Freni hafifçe gevşetmen yeter.</li>
@@ -181,10 +186,9 @@ details.tips li{margin:6px 0}
       <li><b>Arka tekerlekler içeriden döner.</b> Önden girerken aracın arka köşesi, ön köşesinden daha içeriden geçer.</li>
       <li><b>Olmadıysa yeniden dene.</b> Bir manevrayı düzeltmek için ileri geri gitmek hata değildir.</li>
     </ul>
-  </details>
-
-  <div class="safe"><span>⚠️</span><span>Bu uygulama öğrenmek içindir. Araç kullanırken telefona bakma. Gerçek park ederken her zaman aynalarını ve çevreni kontrol et.</span></div>
-  <p class="foot">Çizimler temsilidir; ölçüler ortalama bir otomobile göre hesaplanmıştır.</p>
+    <p class="foot">Gerçek park ederken her zaman aynalarını ve çevreni kontrol et. Çizimler temsilidir; ölçüler ortalama bir otomobile göre hesaplanmıştır.</p>
+    <form method="dialog"><button>Tamam</button></form>
+  </dialog>
 </section>
 
 <section id="park" hidden>
@@ -451,9 +455,11 @@ function miniIcon(m){
   // kartta son konumu gösteren küçük çizim
   const [vx,vy,vw,vh]=m.view;const pad=1;
   const fx=m.final,xs=[fx.x-5,fx.x+5],ys=[fx.y-5,fx.y+5];
-  return `<svg viewBox="${xs[0]} ${ys[0]} 10 10" aria-hidden="true"><defs><clipPath id="c${m.id}"><rect x="${xs[0]}" y="${ys[0]}" width="10" height="10"/></clipPath></defs><g clip-path="url(#c${m.id})">${sceneMarkup(m)}${m.parked.map(p=>`<g transform="${poseT(p)}">${carMarkup('pc pc'+p.c)}</g>`).join('')}<g transform="${poseT(fx)}">${carMarkup('me')}</g></g></svg>`;
+  return `<svg viewBox="${xs[0]} ${ys[0]} 10 10" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><clipPath id="c${m.id}"><rect x="${xs[0]}" y="${ys[0]}" width="10" height="10"/></clipPath></defs><g clip-path="url(#c${m.id})">${sceneMarkup(m)}${m.parked.map(p=>`<g transform="${poseT(p)}">${carMarkup('pc pc'+p.c)}</g>`).join('')}<g transform="${poseT(fx)}">${carMarkup('me')}</g></g></svg>`;
 }
-$('cards').innerHTML=PARKS.map(m=>`<button class="pcard" data-id="${m.id}">${miniIcon(m)}<span><b>${m.name}</b><small>${m.short}</small><span class="lvl ${m.level}">${m.level}</span></span><span class="go">›</span></button>`).join('');
+$('cards').innerHTML=PARKS.map(m=>`<button class="pcard" data-id="${m.id}">${miniIcon(m)}<span class="tx"><b>${m.name}</b><small>${m.short}</small><span class="lvl ${m.level}">${m.level}</span></span></button>`).join('');
+$('bTips').onclick=()=>{const d=$('tips');if(d.showModal)d.showModal();else d.setAttribute('open','')};
+$('tips').addEventListener('click',e=>{if(e.target.id==='tips')e.target.close()});
 $('cards').onclick=e=>{const b=e.target.closest('.pcard');if(!b)return;history.pushState({kp:1},'','#'+b.dataset.id);route()};
 
 route();
